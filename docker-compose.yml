@@ -1,0 +1,16 @@
+name: deep-spec-etc
+
+services:
+  deep-spec-etc:
+    build: .
+    image: deep-spec-etc:latest
+    container_name: deep-spec-etc
+    ports:
+      - "8091:8091"
+    restart: unless-stopped
+    init: true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
